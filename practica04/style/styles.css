@@ -1,19 +1,7 @@
 /* ==========================================================================
-   MecaGest · Registro de usuarios — styles.css
-   Organización:
-     1. Variables (tokens de diseño)
-     2. Reset y base
-     3. Utilidades
-     4. Encabezado del sitio
-     5. Secciones
-     6. Asistente (stepper, paneles, campos)
-     7. Controles específicos (QR, edad, términos, facturación, acciones)
-     8. Módulos de práctica (tablas, botones, estatus) y solicitud de cita
-     9. Pie de página
-    10. Responsivo
+   MecaGest · Estilos generales — style/styles.css
    ========================================================================== */
 
-/* 1. VARIABLES ----------------------------------------------------------- */
 :root {
     --navy-900: #0b3b3c;
     --navy-700: #0f6b6b;
@@ -23,8 +11,8 @@
     --orange-soft: #f3effe;
     --orange-line: #d9ccfa;
 
-    --bg:    #f2f7f6;           /* cambiable desde "Configuración de la interfaz" */
-    --ink:   #102a2a;           /* color de texto (también cambiable) */
+    --bg:    #f2f7f6;
+    --ink:   #102a2a;
     --muted: #5f7573;
     --line:  #d6e4e2;
     --card:  #ffffff;
@@ -38,7 +26,6 @@
     --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-/* 2. RESET Y BASE -------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, ul, ol, fieldset, legend, figure { margin: 0; padding: 0; }
 
@@ -52,6 +39,7 @@ body {
 
 ul, ol { list-style: none; }
 img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
 fieldset { border: 0; min-width: 0; }
 legend { display: block; width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -61,7 +49,6 @@ abbr { text-decoration: none; color: var(--orange); }
 
 .wrap { width: min(1000px, 100% - 2rem); margin-inline: auto; }
 
-/* 3. UTILIDADES ---------------------------------------------------------- */
 .sr-only {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -73,27 +60,73 @@ abbr { text-decoration: none; color: var(--orange); }
     color: var(--orange);
 }
 
-/* 4. ENCABEZADO DEL SITIO ------------------------------------------------ */
+/* Encabezado y navegación */
 .site-header {
     background:
         radial-gradient(900px 300px at 85% -40%, rgba(124, 77, 255, .35), transparent 60%),
         linear-gradient(135deg, var(--navy-900) 0%, var(--navy-600) 100%);
     color: #fff;
-    padding: 2.5rem 0 2.25rem;
+    padding: 2.25rem 0 1.75rem;
 }
-.brand { font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; display: flex; align-items: center; gap: .4rem; color: #cdbdff; }
-.site-header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; margin: .5rem 0 .25rem; }
-.site-header__lead { color: #cfe8e5; max-width: 56ch; }
+.brand { font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; display: flex; align-items: center; gap: .45rem; color: #cdbdff; }
+.site-header h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; margin: .45rem 0 .25rem; }
+.site-header__lead { color: #cfe8e5; max-width: 62ch; }
 
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
-.chips li {
-    font-size: .72rem; font-weight: 600; padding: .35rem .8rem; border-radius: 999px;
-    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); color: #e6eeff;
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+    margin-top: 1.35rem;
 }
 
-/* 5. SECCIONES ----------------------------------------------------------- */
-main { padding-block: 2.5rem 3rem; }
-.section + .section { margin-top: 3.5rem; }
+.top-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .52rem 1rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #eef8f7;
+    transition: all .2s ease;
+}
+.top-nav__link:hover {
+    background: rgba(255, 255, 255, .2);
+    transform: translateY(-1px);
+}
+.top-nav__link.is-active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+}
+
+.top-nav__gif {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-left: auto;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    font-size: .72rem;
+    font-weight: 600;
+    color: #e6f4f2;
+}
+.top-nav__gif img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Secciones */
+main { padding-block: 2.25rem 3rem; }
+.section + .section { margin-top: 3rem; }
 
 .section__head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
 .section__num {
@@ -104,10 +137,10 @@ main { padding-block: 2.5rem 3rem; }
 .section__num--accent { background: var(--orange-soft); color: var(--orange-d); border-color: var(--orange-line); }
 .section__text { flex: 1; }
 .section__head h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; color: var(--navy-900); letter-spacing: -.01em; line-height: 1.2; }
-.section__desc { color: var(--muted); font-size: .88rem; margin-top: .25rem; max-width: 70ch; }
+.section__desc { color: var(--muted); font-size: .88rem; margin-top: .25rem; max-width: 72ch; }
 .section__aside { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-top: .4rem; }
 
-/* 6. ASISTENTE ----------------------------------------------------------- */
+/* Asistente */
 .wizard {
     background: var(--card);
     border: 1px solid var(--line);
@@ -116,7 +149,6 @@ main { padding-block: 2.5rem 3rem; }
     overflow: hidden;
 }
 
-/* --- Stepper (5 pasos) --- */
 .stepper {
     --progress: 0%;
     position: relative;
@@ -124,7 +156,6 @@ main { padding-block: 2.5rem 3rem; }
     padding: 1.75rem 2rem 1.5rem;
     background: linear-gradient(#f7fcfb, #fff);
 }
-/* línea de fondo y línea de progreso */
 .stepper::before, .stepper::after {
     content: ''; position: absolute; top: calc(1.75rem + 28px); height: 3px; border-radius: 3px;
     left: calc(2rem + (100% - 4rem) * .1); right: calc(2rem + (100% - 4rem) * .1); background: var(--line);
@@ -161,7 +192,6 @@ main { padding-block: 2.5rem 3rem; }
 .stepper__btn.is-active .stepper__circle b { background: var(--orange-d); }
 .stepper__btn.is-active .stepper__label { color: var(--orange-d); }
 
-/* --- Paneles --- */
 .wizard-panel { padding: 1rem 2rem 1.25rem; }
 .wizard-panel[hidden] { display: none; }
 .wizard-panel + .wizard-panel { border-top: 1px solid var(--line); padding-top: 1.5rem; }
@@ -175,18 +205,17 @@ main { padding-block: 2.5rem 3rem; }
     margin: 0; padding: .8rem 2rem; font-size: .84rem; font-weight: 700;
     background: var(--orange-soft); color: #4a2aa8;
     border-block: 1px solid var(--orange-line);
+    white-space: pre-line;
 }
 .form-alert--ok { background: #eaf7ef; color: #14673a; border-color: #bfe5cd; }
 .form-alert[hidden] { display: none; }
 
-/* --- Rejillas --- */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; align-items: end; }
 .field--wide { grid-column: 1 / -1; }
 .field--end { align-self: end; }
 .wizard-panel > .field { margin-bottom: 1.25rem; }
 
-/* --- Campos --- */
 .field { display: flex; flex-direction: column; min-width: 0; }
 .field > label, .group-label {
     font-size: .78rem; font-weight: 700; color: var(--ink); margin-bottom: .2rem;
@@ -194,7 +223,6 @@ main { padding-block: 2.5rem 3rem; }
 .label--sub { font-size: .7rem !important; font-weight: 600 !important; color: var(--muted) !important; }
 .group-label { display: block; margin-bottom: .5rem; }
 
-/* contenedor con icono + línea inferior */
 .control {
     display: flex; align-items: center; gap: .75rem;
     padding: .55rem .1rem;
@@ -207,7 +235,8 @@ main { padding-block: 2.5rem 3rem; }
     border: 0; background: transparent; outline: 0;
     font-size: .92rem; padding: .15rem 0;
 }
-.control select { cursor: pointer; appearance: none;
+.control select {
+    cursor: pointer; appearance: none;
     background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%236b7a90' stroke-width='2' stroke-linecap='round'/></svg>") no-repeat right .2rem center;
     padding-right: 1.6rem;
 }
@@ -221,18 +250,24 @@ textarea {
 }
 textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(124, 77, 255, .15); }
 
-/* estados de validación */
 .error { min-height: 0; margin: 0; font-size: .72rem; color: var(--error); font-weight: 600; }
 .error:not(:empty) { margin-top: .3rem; }
-.is-invalid .control { border-bottom-color: var(--error); }
+.is-invalid .control { border-bottom-color: var(--error); background: #fff7f7; }
 .is-invalid .control > i { color: var(--error); }
-.is-invalid textarea { border-color: var(--error); }
+.is-invalid textarea { border-color: var(--error); background: #fff7f7; }
 .hint { font-size: .72rem; color: var(--muted); margin-top: .3rem; }
 .hint--block { margin-top: 1.25rem; }
 
-/* 7. CONTROLES ESPECÍFICOS ---------------------------------------------- */
+.domicilio-status {
+    margin-top: .75rem;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--navy-700);
+}
+.domicilio-status--warn { color: #b45309; }
+.domicilio-status--ok { color: var(--ok); }
 
-/* Mensaje de edad (paso 1) */
+/* Controles específicos */
 .age-box {
     margin-top: 1.25rem; padding: .9rem 1.1rem; border-radius: var(--radius-md);
     background: #f5f7fb; border: 1px solid var(--line); font-size: .85rem; font-weight: 600; color: var(--muted);
@@ -240,10 +275,8 @@ textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(124, 77
 .age-box--ok    { background: #eef8f2; border-color: #c4e6d1; color: var(--ok); }
 .age-box--error { background: #fdf0f0; border-color: #f3c6c6; color: var(--error); }
 
-/* Horario (paso 2) */
 .schedule { margin-top: 1.5rem; }
 
-/* Redes sociales + QR (paso 2) */
 .social-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; margin-top: 1.5rem; align-items: start; }
 .social-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; column-gap: 1rem; margin-bottom: .8rem; }
 .social-row .error { grid-column: 2; }
@@ -287,7 +320,6 @@ input[type="file"]:disabled { opacity: .5; cursor: not-allowed; }
 .qr-remove[hidden] { display: none; }
 .qr-card__note { font-size: .7rem; color: var(--muted); margin-top: .6rem; }
 
-/* Facturación (paso 5) */
 .wizard-panel > .hint { margin-top: .4rem; }
 .billing-box {
     margin-top: 1.25rem; padding: 1.25rem 1.25rem 1rem;
@@ -295,13 +327,11 @@ input[type="file"]:disabled { opacity: .5; cursor: not-allowed; }
 }
 .billing-box[hidden] { display: none; }
 
-/* Términos (último paso) */
 .terms { margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
 .terms .check { font-weight: 500; align-items: flex-start; }
 .terms .check input { margin-top: .15rem; }
 .terms.is-invalid .check span { color: var(--error); }
 
-/* Barra de acciones */
 .actions {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     padding: 1rem 2rem; border-top: 1px solid var(--line);
@@ -309,9 +339,7 @@ input[type="file"]:disabled { opacity: .5; cursor: not-allowed; }
 .actions__right { display: flex; align-items: center; gap: .75rem; }
 .wizard__note { padding: 0 2rem 1.25rem; font-size: .7rem; color: var(--muted); }
 
-/* 8. MÓDULOS DE PRÁCTICA ------------------------------------------------- */
-
-/* Botones */
+/* Módulos de práctica */
 .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
     padding: .65rem 1.3rem; border-radius: 10px; border: 1px solid transparent;
@@ -330,7 +358,6 @@ input[type="file"]:disabled { opacity: .5; cursor: not-allowed; }
 .btn--text { background: none; color: var(--muted); padding-inline: .5rem; }
 .btn--text:hover { color: var(--ink); }
 
-/* Tarjetas de módulo */
 .module {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
     box-shadow: 0 4px 14px rgba(11, 59, 60, .05); margin-bottom: 1.5rem; overflow: hidden;
@@ -348,16 +375,15 @@ input[type="file"]:disabled { opacity: .5; cursor: not-allowed; }
 .module__body { padding: 1.5rem; }
 .module__actions { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; margin-top: 1.25rem; }
 .module-status { font-size: .8rem; font-weight: 700; color: var(--ok); margin-right: auto; }
+.module-status--err { color: var(--error); }
 .module-status[hidden] { display: none; }
 
-/* Filtro de citas */
 .citas-filter { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 1.25rem 1.5rem; align-items: end; margin-bottom: 1.75rem; }
 .radios { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .radios legend { font-size: .78rem; font-weight: 700; margin-bottom: .45rem; width: auto; }
 .radios .check { margin-top: 0; }
 input[type="radio"] { accent-color: var(--orange); }
 
-/* Color, rango, avatar */
 input[type="color"] { width: 64px; height: 40px; padding: 2px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
 .volume { margin-top: 1.5rem; }
 .volume__row { display: flex; align-items: center; gap: 1rem; margin-top: .4rem; }
@@ -366,10 +392,8 @@ output { min-width: 3.2ch; font-weight: 700; font-size: .85rem; }
 .profile { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
 .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid #e2f3f1; }
 
-/* Herramientas */
 .tools-form { display: grid; grid-template-columns: 2fr 1fr auto; gap: 1.25rem 1.5rem; align-items: end; margin-bottom: 1.5rem; }
 
-/* Tablas */
 .table-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .table-head h4 { font-size: .95rem; color: var(--navy-900); }
 .badge { font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--navy-700); background: #e2f3f1; padding: .25rem .6rem; border-radius: 999px; }
@@ -391,19 +415,17 @@ output { min-width: 3.2ch; font-weight: 700; font-size: .85rem; }
 .table-empty[hidden] { display: none; }
 .row-remove { background: none; border: 0; color: var(--error); cursor: pointer; font-size: 1.1rem; }
 
-/* Estatus de citas */
 .status { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .7rem; font-weight: 800; }
 .status--ok     { background: #e6f6ec; color: #17733f; }
 .status--plan   { background: #e5eefc; color: #0f6b6b; }
 .status--cancel { background: #fde8e8; color: #b42318; }
 .status--re     { background: #fff1de; color: #b45309; }
 
-/* 9. PIE DE PÁGINA ------------------------------------------------------- */
 .site-footer { padding: 1.5rem 0 2.5rem; font-size: .75rem; color: var(--muted); text-align: center; }
 
-/* 10. RESPONSIVO --------------------------------------------------------- */
 @media (max-width: 760px) {
     .section__aside { display: none; }
+    .top-nav__gif { margin-left: 0; }
     .stepper { padding-inline: .75rem; }
     .stepper::before, .stepper::after { left: calc(.75rem + (100% - 1.5rem) * .1); right: calc(.75rem + (100% - 1.5rem) * .1); }
     .stepper::after { width: calc((100% - 1.5rem) * .8 * var(--progress-ratio, 0)); }

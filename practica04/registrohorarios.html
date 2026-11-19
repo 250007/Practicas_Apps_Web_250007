@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MecaGest | Registro de usuarios</title>
+    <title>MecaGest | Sistema completo</title>
 
     <!-- Tipografía Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,45 +13,63 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
     <!-- Hoja de estilos del proyecto -->
     <link rel="stylesheet" href="style/styles.css">
-    <!-- Lógica del asistente y de los módulos de práctica -->
+    <!-- Catálogo de domicilios y lógica del sistema -->
+    <script src="js/domicilios.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 <body>
 
 <!-- ============================================================
-     ENCABEZADO DEL SITIO
+     ENCABEZADO DEL SITIO Y ACCESO RÁPIDO A SECCIONES
      ============================================================ -->
 <header class="site-header">
     <div class="wrap">
         <p class="brand"><i class="ri-settings-4-line" aria-hidden="true"></i> MecaGest</p>
-        <h1>Registro de nuevos usuarios</h1>
+        <h1>MecaGest · Formulario y módulos del sistema</h1>
         <p class="site-header__lead">
-            Explora los controles de formulario de HTML5 en nuestro laboratorio de demostración.
+            Registro de usuarios en 5 pasos, próximas citas, configuración de interfaz y salidas de almacén en un solo archivo HTML.
         </p>
+
+        <nav class="top-nav" aria-label="Ir a sección del formulario">
+            <a class="top-nav__link is-active" href="#sec-registro">
+                <i class="ri-user-add-line" aria-hidden="true"></i> Registro de usuarios
+            </a>
+            <a class="top-nav__link" href="#sec-citas">
+                <i class="ri-calendar-check-line" aria-hidden="true"></i> Próximas citas
+            </a>
+            <a class="top-nav__link" href="#sec-configuracion">
+                <i class="ri-settings-3-line" aria-hidden="true"></i> Configuración
+            </a>
+            <a class="top-nav__link" href="#sec-almacen">
+                <i class="ri-tools-line" aria-hidden="true"></i> Salidas de almacén
+            </a>
+            <span class="top-nav__gif" title="Indicador visual MecaGest">
+                <img src="assets/video/next.gif" alt="Indicador animado MecaGest">
+                <span>Vista unificada</span>
+            </span>
+        </nav>
     </div>
 </header>
 
 <main class="wrap">
 
     <!-- ============================================================
-         SECCIÓN 01 · REGISTRO (asistente de 5 pasos)
+         SECCIÓN 01 · REGISTRO DE USUARIOS (asistente de 5 pasos)
          ============================================================ -->
-    <section class="section" aria-labelledby="tituloRegistro">
+    <section id="sec-registro" class="section" aria-labelledby="tituloRegistro">
         <div class="section__head">
             <span class="section__num">01</span>
             <div class="section__text">
-                <p class="eyebrow">Módulo principal</p>
+                <p class="eyebrow">Sección 01 · Registro de usuarios</p>
                 <h2 id="tituloRegistro">Solicitud de registro</h2>
                 <p class="section__desc">
-                    Completa las cinco etapas del registro. Los campos obligatorios se validan al avanzar
-                    y los datos aún no se envían a ningún servidor.
+                    Completa las cinco etapas del registro. No podrás avanzar de paso si faltan campos obligatorios o tienen formato inválido.
                 </p>
             </div>
-            <p class="section__aside">01 — 05 secciones</p>
+            <p class="section__aside">01 — 05 pasos</p>
         </div>
 
         <form id="registroForm" class="wizard" action="#" method="post" novalidate>
-
             <!-- Indicador de pasos -->
             <nav aria-label="Progreso del registro">
                 <ol class="stepper" id="stepper">
@@ -154,7 +172,6 @@
                     </div>
                 </div>
 
-                <!-- Resultado del cálculo de edad -->
                 <p class="age-box" id="edadMensaje" aria-live="polite">Selecciona una fecha para calcular tu edad.</p>
             </fieldset>
 
@@ -190,7 +207,6 @@
                     </div>
                 </div>
 
-                <!-- Horario preferido de contacto -->
                 <div class="schedule">
                     <p class="group-label" id="lblHorario">Horario preferido de contacto</p>
                     <div class="grid-2" role="group" aria-labelledby="lblHorario">
@@ -213,7 +229,6 @@
                     </div>
                 </div>
 
-                <!-- Redes sociales + vista previa del QR de WhatsApp -->
                 <div class="social-layout">
                     <div class="social">
                         <p class="group-label">Redes sociales y mensajería</p>
@@ -323,8 +338,7 @@
                 </div>
 
                 <p class="hint hint--block">
-                    La contraseña debe tener al menos 8 caracteres. La comparación de contraseñas
-                    se realiza con JavaScript al intentar avanzar.
+                    La contraseña debe tener al menos 8 caracteres y coincidir en ambos campos.
                 </p>
             </fieldset>
 
@@ -333,7 +347,7 @@
                 <legend class="panel-head">
                     <span class="eyebrow">Paso 04 de 05</span>
                     <span class="panel-title">Datos de ubicación</span>
-                    <span class="panel-sub">Indica dónde podemos localizarte.</span>
+                    <span class="panel-sub">Escribe un código postal de 5 dígitos para autocompletar Estado y Ciudad.</span>
                     <i class="ri-map-pin-line panel-head__icon" aria-hidden="true"></i>
                 </legend>
 
@@ -349,11 +363,14 @@
 
                 <div class="grid-2">
                     <div class="field" data-field>
-                        <label for="pais">País</label>
+                        <label for="codigoPostal">Código postal</label>
                         <div class="control">
-                            <i class="ri-earth-line" aria-hidden="true"></i>
-                            <input type="text" id="pais" name="pais" placeholder="México" autocomplete="country-name">
+                            <i class="ri-mail-send-line" aria-hidden="true"></i>
+                            <input type="text" id="codigoPostal" name="codigoPostal" list="cpList"
+                                   placeholder="73080" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"
+                                   autocomplete="postal-code" data-msg="El código postal debe tener 5 dígitos.">
                         </div>
+                        <datalist id="cpList"></datalist>
                         <p class="error" aria-live="polite"></p>
                     </div>
 
@@ -361,8 +378,10 @@
                         <label for="estado">Estado</label>
                         <div class="control">
                             <i class="ri-map-pin-line" aria-hidden="true"></i>
-                            <input type="text" id="estado" name="estado" placeholder="Puebla" autocomplete="address-level1">
+                            <input type="text" id="estado" name="estado" list="estadosList"
+                                   placeholder="Puebla" autocomplete="address-level1">
                         </div>
+                        <datalist id="estadosList"></datalist>
                         <p class="error" aria-live="polite"></p>
                     </div>
 
@@ -370,22 +389,28 @@
                         <label for="ciudad">Ciudad</label>
                         <div class="control">
                             <i class="ri-building-line" aria-hidden="true"></i>
-                            <input type="text" id="ciudad" name="ciudad" placeholder="Xicotepec" autocomplete="address-level2">
+                            <input type="text" id="ciudad" name="ciudad" list="ciudadesList"
+                                   placeholder="Xicotepec" autocomplete="address-level2">
                         </div>
+                        <datalist id="ciudadesList"></datalist>
                         <p class="error" aria-live="polite"></p>
                     </div>
 
                     <div class="field" data-field>
-                        <label for="codigoPostal">Código postal</label>
+                        <label for="pais">País</label>
                         <div class="control">
-                            <i class="ri-mail-send-line" aria-hidden="true"></i>
-                            <input type="text" id="codigoPostal" name="codigoPostal" placeholder="73080"
-                                   inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"
-                                   data-msg="El código postal debe tener 5 dígitos.">
+                            <i class="ri-earth-line" aria-hidden="true"></i>
+                            <input type="text" id="pais" name="pais" list="paisesList"
+                                   placeholder="México" autocomplete="country-name">
                         </div>
+                        <datalist id="paisesList"></datalist>
                         <p class="error" aria-live="polite"></p>
                     </div>
                 </div>
+
+                <p class="domicilio-status" id="domicilioStatus" aria-live="polite">
+                    Escribe un código postal de 5 dígitos para autocompletar estado y ciudad (o captura manualmente).
+                </p>
             </fieldset>
 
             <!-- ───────── PASO 5 · Facturación (opcional) ───────── -->
@@ -478,12 +503,6 @@
                     </div>
                 </div>
 
-                <p class="hint hint--block">
-                    Datos de ejemplo para fines académicos. Antes de una facturación real, deben comprobarse los catálogos
-                    del SAT, el régimen y los requisitos de CFDI vigentes.
-                </p>
-
-                <!-- Términos y condiciones (movidos del paso 4 al paso final) -->
                 <div class="terms" data-field>
                     <label class="check" for="terms">
                         <input type="checkbox" id="terms" name="terms" value="validado" required>
@@ -493,7 +512,6 @@
                 </div>
             </fieldset>
 
-            <!-- Barra de acciones -->
             <div class="actions">
                 <button type="button" class="btn btn--ghost" id="btnPrev">
                     <i class="ri-arrow-left-s-line" aria-hidden="true"></i> Anterior
@@ -506,29 +524,27 @@
                 </div>
             </div>
             <p class="wizard__note">
-                Actividad académica: la navegación y el QR funcionan con JavaScript; los datos no se transmiten ni se almacenan.
+                Actividad académica: validación y autocompletado con JavaScript; los datos no se transmiten ni se almacenan.
             </p>
         </form>
     </section>
 
     <!-- ============================================================
-         SECCIÓN 02 · MÓDULOS DE PRÁCTICA (uso futuro)
+         SECCIÓN 02 · PRÓXIMAS CITAS (visualización y solicitud)
          ============================================================ -->
-    <section class="section" aria-labelledby="tituloModulos">
+    <section id="sec-citas" class="section" aria-labelledby="tituloCitas">
         <div class="section__head">
             <span class="section__num section__num--accent">02</span>
             <div class="section__text">
-                <p class="eyebrow">Laboratorio de controles HTML5</p>
-                <h2 id="tituloModulos">Módulos de práctica</h2>
+                <p class="eyebrow">Sección 02 · Próximas citas</p>
+                <h2 id="tituloCitas">Visualización y solicitud de citas</h2>
                 <p class="section__desc">
-                    Estos controles son ejemplos académicos para futuras funcionalidades del sistema;
-                    no forman parte del registro de usuarios.
+                    Filtra citas por mes o semana y solicita una nueva cita completando los campos obligatorios.
                 </p>
             </div>
-            <p class="section__aside">Demostraciones</p>
+            <p class="section__aside">Citas</p>
         </div>
 
-        <!-- 2.1 Visualización de citas -->
         <article class="module" aria-labelledby="modCitas">
             <h3 class="module__title" id="modCitas"><span class="module__num">01</span> Visualización de citas</h3>
 
@@ -618,84 +634,12 @@
             </form>
         </article>
 
-        <!-- 2.2 Configuración de la interfaz -->
-        <article class="module" aria-labelledby="modUI">
-            <h3 class="module__title" id="modUI"><span class="module__num">02</span> Configuración de la interfaz</h3>
-            <div class="module__body">
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="fontColor" class="label--sub">Color de fuente</label>
-                        <input type="color" id="fontColor" value="#102a2a">
-                    </div>
-                    <div class="field">
-                        <label for="backgroundColor" class="label--sub">Color de fondo</label>
-                        <input type="color" id="backgroundColor" value="#f2f7f6">
-                    </div>
-                    <div class="field field--end">
-                        <button type="button" class="btn btn--ghost" id="resetColores">Restablecer colores</button>
-                    </div>
-                </div>
-
-                <div class="volume">
-                    <label for="soundsVolume" class="label--sub">Volumen de reproducción de sonidos</label>
-                    <div class="volume__row">
-                        <input type="range" id="soundsVolume" min="0" max="100" value="80">
-                        <output for="soundsVolume" id="volumenValor">80%</output>
-                        <button type="button" class="btn btn--ghost" id="muteSounds" aria-pressed="false">
-                            <i class="ri-volume-mute-line" aria-hidden="true"></i> Silenciar sonidos
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- 2.3 Mi cuenta / perfil -->
-        <article class="module" aria-labelledby="modPerfil">
-            <h3 class="module__title" id="modPerfil"><span class="module__num">03</span> Configuración de mi cuenta / perfil</h3>
-            <div class="module__body">
-                <div class="profile">
-                    <img id="userPhotoImg" class="avatar" alt="Vista previa de la foto de perfil"
-                         src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e7ecf4'/%3E%3Ccircle cx='50' cy='38' r='17' fill='%23a9b6cb'/%3E%3Cpath d='M16 92c4-20 18-30 34-30s30 10 34 30z' fill='%23a9b6cb'/%3E%3C/svg%3E">
-                    <div class="field" data-field>
-                        <label for="userPhoto" class="label--sub">Foto de perfil</label>
-                        <input type="file" id="userPhoto" accept="image/*">
-                        <p class="hint">Vista previa local; la imagen no se envía al servidor.</p>
-                        <p class="error" aria-live="polite"></p>
-                    </div>
-                    <input type="hidden" id="userId" name="userId" value="250007">
-                </div>
-            </div>
-        </article>
-
-        <!-- 2.4 Datos fiscales (módulo de práctica; app.js lo usa, no lo borres sin quitar su bloque JS) -->
-        <article class="module" aria-labelledby="modFiscal">
-            <h3 class="module__title" id="modFiscal"><span class="module__num">04</span> Datos fiscales</h3>
-            <div class="module__body grid-2">
-                <div class="field" data-field>
-                    <label for="rfc">Registro Federal de Contribuyentes (RFC)</label>
-                    <div class="control">
-                        <i class="ri-bank-card-line" aria-hidden="true"></i>
-                        <input type="text" id="rfc" maxlength="13" placeholder="RAHL900101AB1" autocomplete="off"
-                               pattern="[A-ZÑ&amp;]{3,4}[0-9]{6}[A-Z0-9]{3}"
-                               data-msg="RFC no válido: 3-4 letras, 6 dígitos de fecha y 3 caracteres de homoclave.">
-                    </div>
-                    <p class="error" aria-live="polite"></p>
-                </div>
-                <div class="field" data-field>
-                    <label for="fiscalSituacion" class="label--sub">Constancia de situación fiscal (PDF)</label>
-                    <input type="file" id="fiscalSituacion" accept=".pdf,application/pdf">
-                    <p class="error" aria-live="polite"></p>
-                </div>
-            </div>
-        </article>
-
-        <!-- 2.5 Solicitud de cita -->
         <article class="module" aria-labelledby="modCita">
-            <h3 class="module__title" id="modCita"><span class="module__num">05</span> Solicitud de cita</h3>
+            <h3 class="module__title" id="modCita"><span class="module__num">02</span> Solicitud de cita</h3>
             <form id="citaForm" class="module__body" novalidate>
                 <div class="grid-2">
                     <div class="field" data-field>
-                        <label for="dateAppointment">Fecha de la cita</label>
+                        <label for="dateAppointment">Fecha de la cita <abbr title="Obligatorio">*</abbr></label>
                         <div class="control">
                             <i class="ri-calendar-event-line" aria-hidden="true"></i>
                             <input type="datetime-local" id="dateAppointment" required>
@@ -704,7 +648,7 @@
                     </div>
 
                     <div class="field" data-field>
-                        <label for="locations">Elige la sucursal</label>
+                        <label for="locations">Elige la sucursal <abbr title="Obligatorio">*</abbr></label>
                         <div class="control">
                             <i class="ri-store-2-line" aria-hidden="true"></i>
                             <input list="locationsList" id="locations" placeholder="Busca tu sucursal preferida…" required>
@@ -720,9 +664,9 @@
                     </div>
 
                     <div class="field field--wide" data-field>
-                        <label for="descriptionText">Descripción de la cita</label>
+                        <label for="descriptionText">Descripción de la cita <abbr title="Obligatorio">*</abbr></label>
                         <textarea id="descriptionText" rows="3" minlength="10" required
-                                  placeholder="Describe los detalles de tu problema o servicio solicitado…"></textarea>
+                                  placeholder="Describe los detalles de tu problema o servicio solicitado (mín. 10 caracteres)…"></textarea>
                         <p class="error" aria-live="polite"></p>
                     </div>
                 </div>
@@ -732,89 +676,206 @@
                 </div>
             </form>
         </article>
-
-        <!-- 2.6 Solicitud de herramientas -->
-        <article class="module" aria-labelledby="modTools">
-            <h3 class="module__title" id="modTools"><span class="module__num">06</span> Solicitud de herramientas para servicio mecánico</h3>
-            <div class="module__body">
-                <div class="tools-form">
-                    <div class="field">
-                        <label for="toolName">Elige la pieza</label>
-                        <div class="control">
-                            <i class="ri-tools-line" aria-hidden="true"></i>
-                            <select id="toolName">
-                                <optgroup label="Piezas de motor">
-                                    <option value="bujia" data-cat="Pieza de motor" data-unit="Pieza">Bujía</option>
-                                    <option value="filtro_aceite" data-cat="Pieza de motor" data-unit="Pieza">Filtro de aceite</option>
-                                    <option value="banda_distribucion" data-cat="Pieza de motor" data-unit="Pieza">Banda de distribución</option>
-                                </optgroup>
-                                <optgroup label="Piezas de transmisión">
-                                    <option value="disco_embrague" data-cat="Pieza de transmisión" data-unit="Pieza">Disco de embrague</option>
-                                    <option value="junta_homocinetica" data-cat="Pieza de transmisión" data-unit="Pieza">Junta homocinética</option>
-                                    <option value="semieje" data-cat="Pieza de transmisión" data-unit="Pieza">Semieje de transmisión</option>
-                                </optgroup>
-                                <optgroup label="Piezas de suspensión">
-                                    <option value="amortiguador" data-cat="Pieza de suspensión" data-unit="Pieza">Amortiguador</option>
-                                    <option value="rotula" data-cat="Pieza de suspensión" data-unit="Pieza">Rótula de suspensión</option>
-                                </optgroup>
-                                <optgroup label="Llaves y herramientas especializadas">
-                                    <option value="llave_combinada" data-cat="Herramienta manual" data-unit="Pieza">Llave combinada</option>
-                                    <option value="llave_torx" data-cat="Herramienta manual" data-unit="Juego">Llave Torx</option>
-                                    <option value="llave_dinamometrica" data-cat="Herramienta especializada" data-unit="Pieza">Llave dinamométrica</option>
-                                    <option value="extractor_poleas" data-cat="Herramienta especializada" data-unit="Juego">Extractor de poleas</option>
-                                    <option value="compresor_resortes" data-cat="Herramienta especializada" data-unit="Pieza">Compresor de resortes</option>
-                                    <option value="scanner_obd2" data-cat="Herramienta especializada" data-unit="Pieza">Escáner automotriz OBD-II</option>
-                                </optgroup>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <label for="toolQuantity">Cantidad</label>
-                        <div class="control">
-                            <i class="ri-hashtag" aria-hidden="true"></i>
-                            <input type="number" id="toolQuantity" min="1" max="10" value="1">
-                        </div>
-                    </div>
-
-                    <button type="button" class="btn btn--accent" id="requestTool">Solicitar herramienta</button>
-                </div>
-
-                <div class="table-wrap">
-                    <table class="table" id="tablaTools">
-                        <caption>Herramientas para la orden de servicio</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">No.</th>
-                                <th scope="col">Herramienta</th>
-                                <th scope="col">Categoría</th>
-                                <th scope="col">Cantidad</th>
-                                <th scope="col">Unidad</th>
-                                <th scope="col"><span class="sr-only">Acciones</span></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr data-key="llave_combinada" data-qty="4" data-unit="Pieza" data-cat="Herramienta manual"><td></td><td>Llave combinada</td><td>Herramienta manual</td><td></td><td></td><td></td></tr>
-                            <tr data-key="llave_dinamometrica" data-qty="2" data-unit="Pieza" data-cat="Herramienta especializada"><td></td><td>Llave dinamométrica</td><td>Herramienta especializada</td><td></td><td></td><td></td></tr>
-                            <tr data-key="extractor_poleas" data-qty="1" data-unit="Juego" data-cat="Herramienta especializada"><td></td><td>Extractor de poleas</td><td>Herramienta especializada</td><td></td><td></td><td></td></tr>
-                            <tr data-key="llave_torx" data-qty="3" data-unit="Juego" data-cat="Herramienta manual"><td></td><td>Llave Torx</td><td>Herramienta manual</td><td></td><td></td><td></td></tr>
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td colspan="3">Total de unidades</td>
-                                <td id="toolsTotal">10</td>
-                                <td colspan="2">—</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
-        </article>
     </section>
+
+    <!-- ============================================================
+         SECCIÓN 03 · CONFIGURACIÓN (interfaz y cuenta/perfil)
+         ============================================================ -->
+    <section id="sec-configuracion" class="section" aria-labelledby="tituloConfig">
+        <div class="section__head">
+            <span class="section__num section__num--accent">03</span>
+            <div class="section__text">
+                <p class="eyebrow">Sección 03 · Configuración</p>
+                <h2 id="tituloConfig">Configuración de la interfaz y perfil</h2>
+                <p class="section__desc">
+                    Personaliza colores, volumen de sonidos y vista previa de tu foto de perfil.
+                </p>
+            </div>
+            <p class="section__aside">Configuración</p>
+        </div>
+
+        <form id="configuracionForm" novalidate>
+            <article class="module" aria-labelledby="modUI">
+                <h3 class="module__title" id="modUI"><span class="module__num">01</span> Configuración de la interfaz</h3>
+                <div class="module__body">
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="fontColor" class="label--sub">Color de fuente</label>
+                            <input type="color" id="fontColor" value="#102a2a">
+                        </div>
+                        <div class="field">
+                            <label for="backgroundColor" class="label--sub">Color de fondo</label>
+                            <input type="color" id="backgroundColor" value="#f2f7f6">
+                        </div>
+                        <div class="field field--end">
+                            <button type="button" class="btn btn--ghost" id="resetColores">Restablecer colores</button>
+                        </div>
+                    </div>
+
+                    <div class="volume">
+                        <label for="soundsVolume" class="label--sub">Volumen de reproducción de sonidos</label>
+                        <div class="volume__row">
+                            <input type="range" id="soundsVolume" min="0" max="100" value="80">
+                            <output for="soundsVolume" id="volumenValor">80%</output>
+                            <button type="button" class="btn btn--ghost" id="muteSounds" aria-pressed="false">
+                                <i class="ri-volume-mute-line" aria-hidden="true"></i> Silenciar sonidos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="module" aria-labelledby="modPerfil">
+                <h3 class="module__title" id="modPerfil"><span class="module__num">02</span> Configuración de mi cuenta / perfil</h3>
+                <div class="module__body">
+                    <div class="profile">
+                        <img id="userPhotoImg" class="avatar" alt="Vista previa de la foto de perfil"
+                             src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e7ecf4'/%3E%3Ccircle cx='50' cy='38' r='17' fill='%23a9b6cb'/%3E%3Cpath d='M16 92c4-20 18-30 34-30s30 10 34 30z' fill='%23a9b6cb'/%3E%3C/svg%3E">
+                        <div class="field" data-field>
+                            <label for="userPhoto" class="label--sub">Foto de perfil</label>
+                            <input type="file" id="userPhoto" accept="image/*">
+                            <p class="hint">Vista previa local; la imagen no se envía al servidor.</p>
+                            <p class="error" aria-live="polite"></p>
+                        </div>
+                        <input type="hidden" id="userId" name="userId" value="250007">
+                    </div>
+
+                    <div class="module__actions">
+                        <p class="module-status" id="configStatus" role="status" hidden></p>
+                        <button type="submit" class="btn btn--primary">Guardar configuración</button>
+                    </div>
+                </div>
+            </article>
+        </form>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 04 · SALIDAS DE ALMACÉN (herramientas y datos fiscales)
+         ============================================================ -->
+    <section id="sec-almacen" class="section" aria-labelledby="tituloAlmacen">
+        <div class="section__head">
+            <span class="section__num section__num--accent">04</span>
+            <div class="section__text">
+                <p class="eyebrow">Sección 04 · Salidas de almacén</p>
+                <h2 id="tituloAlmacen">Solicitud de herramientas y datos fiscales</h2>
+                <p class="section__desc">
+                    Gestiona herramientas y refacciones para la orden de servicio y valida datos fiscales.
+                </p>
+            </div>
+            <p class="section__aside">Almacén</p>
+        </div>
+
+        <form id="almacenForm" novalidate>
+            <article class="module" aria-labelledby="modTools">
+                <h3 class="module__title" id="modTools"><span class="module__num">01</span> Solicitud de herramientas para servicio mecánico</h3>
+                <div class="module__body">
+                    <div class="tools-form">
+                        <div class="field">
+                            <label for="toolName">Elige la pieza</label>
+                            <div class="control">
+                                <i class="ri-tools-line" aria-hidden="true"></i>
+                                <select id="toolName">
+                                    <optgroup label="Piezas de motor">
+                                        <option value="bujia" data-cat="Pieza de motor" data-unit="Pieza">Bujía</option>
+                                        <option value="filtro_aceite" data-cat="Pieza de motor" data-unit="Pieza">Filtro de aceite</option>
+                                        <option value="banda_distribucion" data-cat="Pieza de motor" data-unit="Pieza">Banda de distribución</option>
+                                    </optgroup>
+                                    <optgroup label="Piezas de transmisión">
+                                        <option value="disco_embrague" data-cat="Pieza de transmisión" data-unit="Pieza">Disco de embrague</option>
+                                        <option value="junta_homocinetica" data-cat="Pieza de transmisión" data-unit="Pieza">Junta homocinética</option>
+                                        <option value="semieje" data-cat="Pieza de transmisión" data-unit="Pieza">Semieje de transmisión</option>
+                                    </optgroup>
+                                    <optgroup label="Piezas de suspensión">
+                                        <option value="amortiguador" data-cat="Pieza de suspensión" data-unit="Pieza">Amortiguador</option>
+                                        <option value="rotula" data-cat="Pieza de suspensión" data-unit="Pieza">Rótula de suspensión</option>
+                                    </optgroup>
+                                    <optgroup label="Llaves y herramientas especializadas">
+                                        <option value="llave_combinada" data-cat="Herramienta manual" data-unit="Pieza">Llave combinada</option>
+                                        <option value="llave_torx" data-cat="Herramienta manual" data-unit="Juego">Llave Torx</option>
+                                        <option value="llave_dinamometrica" data-cat="Herramienta especializada" data-unit="Pieza">Llave dinamométrica</option>
+                                        <option value="extractor_poleas" data-cat="Herramienta especializada" data-unit="Juego">Extractor de poleas</option>
+                                        <option value="compresor_resortes" data-cat="Herramienta especializada" data-unit="Pieza">Compresor de resortes</option>
+                                        <option value="scanner_obd2" data-cat="Herramienta especializada" data-unit="Pieza">Escáner automotriz OBD-II</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="toolQuantity">Cantidad</label>
+                            <div class="control">
+                                <i class="ri-hashtag" aria-hidden="true"></i>
+                                <input type="number" id="toolQuantity" min="1" max="10" value="1">
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn--accent" id="requestTool">Solicitar herramienta</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="table" id="tablaTools">
+                            <caption>Herramientas para la orden de servicio</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">No.</th>
+                                    <th scope="col">Herramienta</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Cantidad</th>
+                                    <th scope="col">Unidad</th>
+                                    <th scope="col"><span class="sr-only">Acciones</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-key="llave_combinada" data-qty="4" data-unit="Pieza" data-cat="Herramienta manual"><td></td><td>Llave combinada</td><td>Herramienta manual</td><td></td><td></td><td></td></tr>
+                                <tr data-key="llave_dinamometrica" data-qty="2" data-unit="Pieza" data-cat="Herramienta especializada"><td></td><td>Llave dinamométrica</td><td>Herramienta especializada</td><td></td><td></td><td></td></tr>
+                                <tr data-key="extractor_poleas" data-qty="1" data-unit="Juego" data-cat="Herramienta especializada"><td></td><td>Extractor de poleas</td><td>Herramienta especializada</td><td></td><td></td><td></td></tr>
+                                <tr data-key="llave_torx" data-qty="3" data-unit="Juego" data-cat="Herramienta manual"><td></td><td>Llave Torx</td><td>Herramienta manual</td><td></td><td></td><td></td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3">Total de unidades</td>
+                                    <td id="toolsTotal">10</td>
+                                    <td colspan="2">—</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </article>
+
+            <article class="module" aria-labelledby="modFiscal">
+                <h3 class="module__title" id="modFiscal"><span class="module__num">02</span> Datos fiscales</h3>
+                <div class="module__body grid-2">
+                    <div class="field" data-field>
+                        <label for="rfc">Registro Federal de Contribuyentes (RFC)</label>
+                        <div class="control">
+                            <i class="ri-bank-card-line" aria-hidden="true"></i>
+                            <input type="text" id="rfc" maxlength="13" placeholder="RAHL900101AB1" autocomplete="off"
+                                   pattern="[A-ZÑ&amp;]{3,4}[0-9]{6}[A-Z0-9]{3}"
+                                   data-msg="RFC no válido: 3-4 letras, 6 dígitos de fecha y 3 caracteres de homoclave.">
+                        </div>
+                        <p class="error" aria-live="polite"></p>
+                    </div>
+                    <div class="field" data-field>
+                        <label for="fiscalSituacion" class="label--sub">Constancia de situación fiscal (PDF)</label>
+                        <input type="file" id="fiscalSituacion" accept=".pdf,application/pdf">
+                        <p class="error" aria-live="polite"></p>
+                    </div>
+                    <div class="field field--wide">
+                        <div class="module__actions">
+                            <p class="module-status" id="almacenStatus" role="status" hidden></p>
+                            <button type="submit" class="btn btn--primary">Confirmar salida</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </form>
+    </section>
+
 </main>
 
 <footer class="site-footer">
-    <div class="wrap">MecaGest · Práctica 04 · Actividad académica de HTML5, CSS y JavaScript</div>
+    <div class="wrap">MecaGest · Práctica 04 · Archivo HTML unificado</div>
 </footer>
 
 </body>
