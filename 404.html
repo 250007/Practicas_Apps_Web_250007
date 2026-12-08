@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Página no encontrada · Jimena García Ramírez</title>
+    <script>
+        /* GitHub Pages distingue mayúsculas y minúsculas en las direcciones.
+           Si alguien escribe, por ejemplo, "lineacongreso_next", se redirige
+           a la carpeta con el nombre correcto. */
+        (function () {
+            var carpetas = ["lineacongreso_Next", "practica02", "practica03"];
+            var partes = location.pathname.split("/");   // ["", repo, carpeta, ...]
+            if (partes.length < 3) return;
+            for (var i = 0; i < carpetas.length; i++) {
+                if (partes[2].toLowerCase() === carpetas[i].toLowerCase() && partes[2] !== carpetas[i]) {
+                    partes[2] = carpetas[i];
+                    location.replace(partes.join("/") + location.search + location.hash);
+                    return;
+                }
+            }
+        })();
+    </script>
+    <style>
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #fbf4f2; color: #43263a; text-align: center; padding: 1rem; }
+        h1 { font-size: 1.6rem; margin: 0 0 .5rem; color: #7b3f63; }
+        a { color: #7b3f63; font-weight: 600; }
+        p { margin: .4rem 0; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Página no encontrada</h1>
+        <p>La dirección que escribiste no existe.</p>
+        <p><a href="/Practicas_Apps_Web_250007/lineacongreso_Next/">Ir a la línea del tiempo del Congreso NEXT</a></p>
+        <p><a href="/Practicas_Apps_Web_250007/">Ir al portafolio</a></p>
+    </main>
+</body>
+</html>

@@ -18,6 +18,16 @@
 
 ---
 
+## 🗓️ Línea del Tiempo · Congreso NEXT UTXJ 2026
+
+Línea de tiempo web, asistida por IA, de las actividades del congreso en las que participé (ponencias, taller y conferencias magistrales). Cada actividad incluye **Puntos de interés**, **Conclusiones** y **Reto personal**.
+
+- **Grupo:** 4C DSM
+- **Carpeta:** [`lineacongreso_Next/`](lineacongreso_Next/)
+- **Liga URL (Git Pages):** [https://250007.github.io/Practicas_Apps_Web_250007/lineacongreso_Next/](https://250007.github.io/Practicas_Apps_Web_250007/lineacongreso_Next/)
+
+---
+
 ## 🌐 Reto Opcional: Publicación y Hospedaje en GitHub Pages
 
 **Modalidad:** Reto individual, autodidacta y opcional.  
