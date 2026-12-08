@@ -1,0 +1,22 @@
+# MecaGest · Configuración de Apache (XAMPP)
+
+# Al abrir la carpeta se muestra el login y no la lista de archivos.
+DirectoryIndex login.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquea nombres cortos de Windows (p. ej. REGIST~1.HTM) que evitarían la protección.
+    RewriteRule ~ - [F,L]
+
+    # Toda petición a registrohorarios.html pasa primero por la verificación de sesión.
+    RewriteRule ^registrohorarios\.html proteger.php [NC,L]
+</IfModule>
+
+# Si mod_rewrite no estuviera activo, la página queda bloqueada en lugar de abierta.
+<IfModule !mod_rewrite.c>
+    <Files "registrohorarios.html">
+        Require all denied
+    </Files>
+</IfModule>

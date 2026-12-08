@@ -124,6 +124,17 @@ abbr { text-decoration: none; color: var(--orange); }
     object-fit: cover;
 }
 
+/* Botón de cerrar sesión (login PHP) */
+.top-nav__link--salir {
+    background: rgba(124, 77, 255, .22);
+    border-color: rgba(205, 189, 255, .45);
+    color: #fff;
+}
+.top-nav__link--salir:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
 /* Secciones */
 main { padding-block: 2.25rem 3rem; }
 .section + .section { margin-top: 3rem; }

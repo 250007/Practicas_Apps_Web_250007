@@ -1,0 +1,3 @@
+# Nadie puede abrir esta carpeta desde el navegador.
+# Los archivos solo se usan internamente desde PHP.
+Require all denied
